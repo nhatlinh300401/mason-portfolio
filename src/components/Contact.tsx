@@ -32,7 +32,7 @@ export default function Contact() {
           
           {/* Email Button */}
           <a
-            href="mailto:your.email@example.com"
+            href="mailto:masonnguyen.ln@gmail.com"
             className="px-8 py-3 rounded-full 
                        bg-purple-600 
                        hover:bg-purple-500 
@@ -44,7 +44,7 @@ export default function Contact() {
 
           {/* LinkedIn */}
           <a
-            href="https://linkedin.com/in/your-link"
+            href="https://www.linkedin.com/in/mason-ln-nguyen/"
             target="_blank"
             className="px-8 py-3 rounded-full 
                        border border-white/20 
@@ -57,7 +57,7 @@ export default function Contact() {
 
           {/* GitHub */}
           <a
-            href="https://github.com/your-username"
+            href="https://github.com/nhatlinh300401"
             target="_blank"
             className="px-8 py-3 rounded-full 
                        border border-white/20 
