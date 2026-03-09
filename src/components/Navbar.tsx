@@ -1,10 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function Navbar() {
+  const [active, setActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
 
+  // Detect scroll for blur background
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -14,36 +16,73 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Intersection Observer for active section
+  useEffect(() => {
+    const sections = document.querySelectorAll("section");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      {
+        threshold: 0.6,
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
+
+  const linkClass = (id: string) =>
+    `relative transition ${
+      active === id
+        ? "text-white"
+        : "text-gray-400 hover:text-white"
+    }`;
+
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition
-      ${scrolled ? "bg-black/70 backdrop-blur-md border-b border-white/10" : "bg-transparent"}
-      `}
+      className={`fixed top-6 left-1/2 -translate-x-1/2 z-50
+      w-[90%] max-w-5xl px-8 py-4 rounded-full
+      transition-all duration-300
+      backdrop-blur-xl border border-white/10
+      ${
+        scrolled
+          ? "bg-black/70 shadow-[0_0_30px_rgba(168,85,247,0.25)]"
+          : "bg-black/30"
+      }`}
     >
-      <div className="max-w-6xl mx-auto px-8 py-4 flex justify-between items-center">
+      <div className="flex justify-between items-center">
 
         {/* Logo */}
-        <div className="text-lg font-semibold">
-          Mason Nguyen
+        <div className="font-semibold tracking-wide">
+          MN
         </div>
 
         {/* Links */}
-        <div className="flex gap-8 text-sm text-gray-300">
-          <a href="#projects" className="hover:text-white transition">
+        <div className="flex gap-8 text-sm">
+
+          <a href="#projects" className={linkClass("projects")}>
             Projects
           </a>
 
-          <a href="#tech" className="hover:text-white transition">
+          <a href="#tech" className={linkClass("tech")}>
             Tech Stack
           </a>
 
-          <a href="#about" className="hover:text-white transition">
+          <a href="#about" className={linkClass("about")}>
             About
           </a>
 
-          <a href="#contact" className="hover:text-white transition">
+          <a href="#contact" className={linkClass("contact")}>
             Contact
           </a>
+
         </div>
       </div>
     </nav>
