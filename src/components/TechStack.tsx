@@ -60,12 +60,7 @@ export default function TechStack() {
               hidden: { opacity: 0, y: 30 },
               visible: { opacity: 1, y: 0 },
             }}
-            className="backdrop-blur-md bg-white/5 
-                       p-8 rounded-2xl 
-                       border border-white/10 
-                       hover:border-purple-400 
-                       hover:shadow-[0_0_40px_rgba(168,85,247,0.4)]
-                       transition duration-300"
+            className="backdrop-blur-md bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-purple-400 hover:shadow-[0_0_40px_rgba(168,85,247,0.4)] transition duration-300"
           >
             <h3 className="text-xl font-semibold mb-6 text-purple-300">
               {group.category}

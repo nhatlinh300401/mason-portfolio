@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function Hero() {
   return (
-    <section className="min-h-screen flex flex-col justify-center px-8 relative overflow-hidden">
+    <section className="min-h-screen flex flex-col justify-center px-8 relative overflow-hidden pt-28 md:pt-20">
 
       {/* Background Glow */}
       <div className="absolute w-96 h-96 bg-purple-600 rounded-full blur-3xl opacity-20 top-20 left-20"></div>

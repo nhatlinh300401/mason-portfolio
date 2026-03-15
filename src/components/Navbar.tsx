@@ -1,10 +1,12 @@
 "use client";
 
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function Navbar() {
   const [active, setActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // Detect scroll for blur background
   useEffect(() => {
@@ -64,8 +66,8 @@ export default function Navbar() {
           MN
         </div>
 
-        {/* Links */}
-        <div className="flex gap-8 text-sm">
+        {/* Desktop Menu */}
+        <div className="hidden md:flex gap-8 text-sm">
 
           <a href="#projects" className={linkClass("projects")}>
             Projects
@@ -84,7 +86,44 @@ export default function Navbar() {
           </a>
 
         </div>
+
+        {/* Mobile Button */}
+        <button
+          className="md:hidden"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+
       </div>
+
+      {/* Mobile Dropdown */}
+      {menuOpen && (
+        <div className=" absolute left-0 top-full mt-4 w-full
+                          md:hidden
+                          bg-black/90 backdrop-blur-xl
+                          rounded-xl p-6
+                          border border-white/10
+                          flex flex-col gap-4">
+
+          <a href="#projects" onClick={() => setMenuOpen(false)}>
+            Projects
+          </a>
+
+          <a href="#tech" onClick={() => setMenuOpen(false)}>
+            Tech
+          </a>
+
+          <a href="#about" onClick={() => setMenuOpen(false)}>
+            About
+          </a>
+
+          <a href="#contact" onClick={() => setMenuOpen(false)}>
+            Contact
+          </a>
+
+        </div>
+      )}
     </nav>
   );
 }
